@@ -1,0 +1,15 @@
+class Solution:
+    def topKFrequent(self, nums: List[int], k: int) -> List[int]:
+        count = {}
+        heap = []
+        for num in nums:
+            count[num] = 1 + count.get(num,0)
+        for num,cnt in count.items():
+            heapq.heappush(heap,[cnt,num])
+            if len(heap) > k:
+                heapq.heappop(heap)
+        res = []
+        while heap:
+            res.append(heapq.heappop(heap)[1])
+        return res
+    
